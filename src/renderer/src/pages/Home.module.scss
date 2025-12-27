@@ -1,0 +1,41 @@
+.home {
+  h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  ul {
+    list-style-position: inside;
+    margin-bottom: 2rem;
+
+    li {
+      margin-bottom: 0.5rem;
+      padding: 0.5rem;
+      background-color: #f8f9fa;
+      border-radius: 4px;
+    }
+  }
+}
+
+.info {
+  background-color: #e8f4f8;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid #3498db;
+
+  h3 {
+    color: #2980b9;
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    margin: 0.5rem 0;
+    font-family: 'Courier New', monospace;
+  }
+}
