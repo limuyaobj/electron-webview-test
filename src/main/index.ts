@@ -14,17 +14,17 @@ function createWindow(): BrowserWindow {
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,
-      // preload 文件在 out/preload/index.js,需要从 out/main/ 回到 out/ 再进入 preload
-      preload: join(__dirname, '..', 'preload', 'index.js')
+      // Preload 脚本路径 (必须带 .js 扩展名)
+      preload: join(__dirname, '../preload/index.js')
     }
   })
 
   // 开发环境加载 Vite 开发服务器,生产环境加载打包后的文件
-  if (process.env.NODE_ENV === 'development') {
-    mainWindow.loadURL('http://localhost:5173/')
+  if (!app.isPackaged && process.env['ELECTRON_RENDERER_URL']) {
+    mainWindow.loadURL(process.env['ELECTRON_RENDERER_URL'])
     mainWindow.webContents.openDevTools()
   } else {
-    mainWindow.loadFile(__dirname + '/renderer/index.html')
+    mainWindow.loadFile(join(__dirname, '../renderer/index.html'))
   }
 
   mainWindow.on('closed', () => {
