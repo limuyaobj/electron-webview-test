@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import styles from './Home.module.scss'
 
 function Home() {
@@ -24,6 +25,11 @@ function Home() {
         <p>Node版本: {window.electronAPI.versions.node}</p>
         <p>Electron版本: {window.electronAPI.versions.electron}</p>
         <p>Chrome版本: {window.electronAPI.versions.chrome}</p>
+      </div>
+      <div className={styles.actions}>
+        <Link to="/url-input" className={styles.primaryButton}>
+          打开 WebView 加载器
+        </Link>
       </div>
     </div>
   )

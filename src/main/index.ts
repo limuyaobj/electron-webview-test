@@ -14,6 +14,7 @@ function createWindow(): BrowserWindow {
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,
+      webviewTag: true, // 启用 webview 标签
       // Preload 脚本路径 (必须带 .js 扩展名)
       preload: join(__dirname, '../preload/index.js')
     }

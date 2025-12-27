@@ -1,0 +1,195 @@
+.webviewDisplay {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--background-color, #f5f5f5);
+}
+
+.header {
+  background-color: var(--header-background, #ffffff);
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+  padding: 12px 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+
+  .headerContent {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .backButton {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--primary-color, #007bff);
+    background-color: transparent;
+    border: 1px solid var(--primary-color, #007bff);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: var(--primary-color, #007bff);
+      color: #ffffff;
+    }
+  }
+
+  .urlDisplay {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+
+    .urlLabel {
+      font-size: 13px;
+      color: var(--text-color-secondary, #666666);
+      white-space: nowrap;
+    }
+
+    .urlText {
+      font-size: 13px;
+      color: var(--text-color, #333333);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: 'Courier New', monospace;
+    }
+  }
+}
+
+.webviewContainer {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+
+  .webview {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .webviewHidden {
+    display: none;
+  }
+}
+
+.loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--background-color, #f5f5f5);
+  gap: 16px;
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--border-color, #e0e0e0);
+    border-top-color: var(--primary-color, #007bff);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-color-secondary, #666666);
+    font-size: 14px;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errorContainer,
+.errorOverlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+
+  h2,
+  h3 {
+    margin: 0 0 16px 0;
+    color: var(--error-color, #dc3545);
+  }
+
+  p {
+    margin: 0 0 24px 0;
+    color: var(--text-color-secondary, #666666);
+    font-size: 14px;
+  }
+
+  .buttonGroup {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+.errorOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.95);
+  z-index: 10;
+}
+
+.button {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: var(--primary-color, #007bff);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: var(--primary-color-hover, #0056b3);
+  }
+}
+
+.buttonSecondary {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-color, #333333);
+  background-color: transparent;
+  border: 1px solid var(--border-color, #cccccc);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    background-color: var(--background-color-hover, #f5f5f5);
+    border-color: var(--text-color, #333333);
+  }
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 20px;
+}
