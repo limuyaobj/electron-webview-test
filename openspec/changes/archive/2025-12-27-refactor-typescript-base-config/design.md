@@ -40,11 +40,12 @@ tsconfig.json (project references)
    - 不可引用: `@preload/*`, `@renderer/*`
 
 2. **预加载脚本 (Preload Script)**
-   - 运行环境: 渲染进程但具有特权
+   - 运行环境: 渲染进程 + Node.js 双环境(具有特权)
    - 职责: 安全桥接层,通过 contextBridge 暴露受限 API
    - 可引用: `@preload/*`, `@shared/*`
    - 不可引用: `@main/*` (实际代码), `@renderer/*`
    - 可 `import type`: from `@main/*` (仅类型定义)
+   - **特殊**: 可同时使用 Node.js API 和浏览器 DOM API
 
 3. **渲染进程 (Renderer Process)**
    - 运行环境: 浏览器环境
@@ -126,8 +127,8 @@ import { MyComponent } from '@renderer/components/MyComponent'
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "lib": ["ES2020"],           // 预加载脚本只需要 ES2020
-    "types": ["node"],           // Node.js 类型
+    "lib": ["ES2020", "DOM", "DOM.Iterable"], // 预加载脚本需要 ES2020 + DOM API
+    "types": ["node"],                        // Node.js 类型
     "paths": {
       "@preload/*": ["./src/preload/*"], // 预加载脚本自己的代码
       "@shared/*": ["./src/shared/*"]     // 共享代码
@@ -138,6 +139,12 @@ import { MyComponent } from '@renderer/components/MyComponent'
   "exclude": ["node_modules"]
 }
 ```
+
+**为什么预加载脚本需要 DOM API?**
+- 运行在渲染进程中,可以访问浏览器 API
+- 使用 `contextBridge.exposeInMainWorld` 需要 `window` 对象
+- 可能需要操作 DOM 或访问浏览器全局对象
+- 同时具有 Node.js 权限,所以 `types: ["node"]` 仍然需要
 
 #### tsconfig.renderer.json
 ```json

@@ -28,4 +28,4 @@ Keep this managed block so 'openspec update' can refresh the instructions.
 
 ## 操作指导
 
--   使用第三方库或某些技术时，请需要使用 context7 mcp 查询最新的 API 文档或最佳实践
+-   使用第三方库或某些技术时，使用 mcp 查询最新的 API 文档或最佳实践

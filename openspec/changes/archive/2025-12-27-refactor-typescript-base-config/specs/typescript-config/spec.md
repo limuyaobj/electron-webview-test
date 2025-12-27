@@ -78,8 +78,8 @@
 #### Scenario: tsconfig.preload.json 特定配置
 - **WHEN** 读取 `tsconfig.preload.json` 的 `compilerOptions`
 - **THEN** 包含预加载脚本特定配置:
-  - `"lib": ["ES2020"]` - ES2020 标准库
-  - `"types": ["node"]` - Node.js 类型定义
+  - `"lib": ["ES2020", "DOM", "DOM.Iterable"]` - ES2020 + DOM API(预加载脚本运行在渲染进程)
+  - `"types": ["node"]` - Node.js 类型定义(预加载脚本具有 Node.js 权限)
   - `"paths": { "@preload/*": ["./src/preload/*"], "@shared/*": ["./src/shared/*"] }` - 预加载脚本路径别名
 - **AND** 不包含 `@main/*` (实际代码) 和 `@renderer/*` 路径别名
 - **AND** 不重复基础配置中已定义的选项
@@ -95,7 +95,8 @@
 - **THEN** 允许使用:
   - contextBridge API
   - ipcRenderer 类型
-  - Node.js 全局变量
+  - Node.js 全局变量 (process, Buffer 等)
+  - 浏览器 API (window, document 等)
 - **AND** 应用基础配置的严格类型检查规则
 
 ### Requirement: 渲染进程 TypeScript 配置
@@ -149,6 +150,8 @@
 - **AND** 渲染进程可使用 `@renderer/*`, `@shared/*`
 - **AND** 路径解析在所有配置中保持一致
 - **AND** TypeScript 配置强制模块边界,防止跨模块导入实际代码
+
+## ADDED Requirements
 
 ### Requirement: 跨模块类型引用
 跨模块类型引用 SHALL 仅使用 `import type` 语法,不导入实际代码实现。
