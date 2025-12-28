@@ -55,6 +55,13 @@ function WebViewDisplay() {
     navigate('/')
   }
 
+  const handleOpenDevTools = () => {
+    const webview = webviewRef.current
+    if (webview) {
+      webview.openDevTools()
+    }
+  }
+
   if (error && !url) {
     return (
       <div className={styles.webviewDisplay}>
@@ -87,6 +94,9 @@ function WebViewDisplay() {
             <span className={styles.urlLabel}>加载地址:</span>
             <span className={styles.urlText}>{url}</span>
           </div>
+          <button onClick={handleOpenDevTools} className={styles.devToolsButton}>
+            🛠️ 开发者工具
+          </button>
         </div>
       </div>
 

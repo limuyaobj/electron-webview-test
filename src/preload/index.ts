@@ -7,5 +7,6 @@ contextBridge.exposeInMainWorld('electronAPI', {
   versions: process.versions,
   sendMessage: (message: string) => {
     ipcRenderer.send('message', message)
-  }
+  },
+  openFile: () => ipcRenderer.invoke('dialog:openFile')
 } satisfies ElectronAPI)

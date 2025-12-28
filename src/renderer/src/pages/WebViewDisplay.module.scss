@@ -38,6 +38,23 @@
     }
   }
 
+  .devToolsButton {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: var(--secondary-color, #6c757d);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: var(--secondary-color-hover, #5a6268);
+    }
+  }
+
   .urlDisplay {
     flex: 1;
     display: flex;

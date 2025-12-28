@@ -1,6 +1,8 @@
-import { app, BrowserWindow } from 'electron'
+import { app, BrowserWindow, ipcMain, dialog } from 'electron'
 import { fileURLToPath } from 'url'
 import { join } from 'path'
+import { existsSync } from 'fs'
+import { extname } from 'path'
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
@@ -37,6 +39,51 @@ function createWindow(): BrowserWindow {
 
 app.whenReady().then(() => {
   createWindow()
+
+  // 注册文件选择 IPC 处理器
+  ipcMain.handle('dialog:openFile', async () => {
+    if (!mainWindow) {
+      return { success: false, error: '主窗口未初始化' }
+    }
+
+    try {
+      const result = await dialog.showOpenDialog(mainWindow, {
+        title: '选择 HTML 文件',
+        filters: [
+          { name: 'HTML 文件', extensions: ['html', 'htm'] }
+        ],
+        properties: ['openFile']
+      })
+
+      // 用户取消了对话框
+      if (result.canceled) {
+        return { success: false, canceled: true }
+      }
+
+      const filePath = result.filePaths[0]
+
+      // 验证文件路径
+      if (!filePath || !existsSync(filePath)) {
+        return { success: false, error: '文件路径无效' }
+      }
+
+      // 验证文件扩展名
+      const ext = extname(filePath).toLowerCase()
+      if (ext !== '.html' && ext !== '.htm') {
+        return { success: false, error: '仅支持 HTML 文件' }
+      }
+
+      // 转换为 file:// URL 格式
+      const fileUrl = `file://${filePath}`
+
+      return { success: true, filePath: fileUrl }
+    } catch (error) {
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : '打开文件对话框失败'
+      }
+    }
+  })
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
