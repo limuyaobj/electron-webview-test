@@ -1,70 +1,70 @@
 .home {
-  h2 {
-    color: #2c3e50;
-    margin-bottom: 1rem;
-  }
-
-  p {
-    line-height: 1.6;
-    margin-bottom: 1rem;
-  }
-
-  ul {
-    list-style-position: inside;
-    margin-bottom: 2rem;
-
-    li {
-      margin-bottom: 0.5rem;
-      padding: 0.5rem;
-      background-color: #f8f9fa;
-      border-radius: 4px;
+    h2 {
+        color: #2c3e50;
+        margin-bottom: 1rem;
     }
-  }
+
+    p {
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    ul {
+        list-style-position: inside;
+        margin-bottom: 2rem;
+
+        li {
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+    }
 }
 
 .info {
-  background-color: #e8f4f8;
-  padding: 1.5rem;
-  border-radius: 8px;
-  border-left: 4px solid #3498db;
+    background-color: #e8f4f8;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
 
-  h3 {
-    color: #2980b9;
-    margin-top: 0;
-    margin-bottom: 1rem;
-  }
+    h3 {
+        color: #2980b9;
+        margin-top: 0;
+        margin-bottom: 1rem;
+    }
 
-  p {
-    margin: 0.5rem 0;
-    font-family: 'Courier New', monospace;
-  }
+    p {
+        margin: 0.5rem 0;
+        font-family: "Courier New", monospace;
+    }
 }
 
 .actions {
-  margin-top: 2rem;
-  padding-top: 2rem;
-  border-top: 1px solid #e0e0e0;
+    padding-top: 2rem;
+    margin-bottom: 2rem;
+    border-top: 1px solid #e0e0e0;
 }
 
 .primaryButton {
-  display: inline-block;
-  padding: 12px 24px;
-  font-size: 16px;
-  font-weight: 500;
-  color: #ffffff;
-  background-color: #3498db;
-  border-radius: 6px;
-  text-decoration: none;
-  transition: all 0.2s;
-  box-shadow: 0 2px 4px rgba(52, 152, 219, 0.2);
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: #3498db;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(52, 152, 219, 0.2);
 
-  &:hover {
-    background-color: #2980b9;
-    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
-    transform: translateY(-1px);
-  }
+    &:hover {
+        background-color: #2980b9;
+        box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        transform: translateY(-1px);
+    }
 
-  &:active {
-    transform: translateY(0);
-  }
+    &:active {
+        transform: translateY(0);
+    }
 }

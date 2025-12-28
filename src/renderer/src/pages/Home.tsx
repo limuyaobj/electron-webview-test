@@ -19,17 +19,17 @@ function Home() {
         <li>electron-vite 5.0.0</li>
         <li>Sass (CSS Modules)</li>
       </ul>
+      <div className={styles.actions}>
+        <Link to="/url-input" className={styles.primaryButton}>
+          打开 WebView 加载器
+        </Link>
+      </div>
       <div className={styles.info}>
         <h3>系统信息</h3>
         <p>平台: {window.electronAPI.platform}</p>
         <p>Node版本: {window.electronAPI.versions.node}</p>
         <p>Electron版本: {window.electronAPI.versions.electron}</p>
         <p>Chrome版本: {window.electronAPI.versions.chrome}</p>
-      </div>
-      <div className={styles.actions}>
-        <Link to="/url-input" className={styles.primaryButton}>
-          打开 WebView 加载器
-        </Link>
       </div>
     </div>
   )
