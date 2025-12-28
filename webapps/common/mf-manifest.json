@@ -1,0 +1,102 @@
+{
+  "id": "common",
+  "name": "common",
+  "metaData": {
+    "name": "common",
+    "type": "app",
+    "buildInfo": {
+      "buildVersion": "1.0.0",
+      "buildName": "common"
+    },
+    "remoteEntry": {
+      "name": "static/js/common.14358300.js",
+      "path": "",
+      "type": "global"
+    },
+    "types": {
+      "path": "",
+      "name": "",
+      "zip": "@mf-types.zip",
+      "api": "@mf-types.d.ts"
+    },
+    "globalName": "common",
+    "pluginVersion": "0.22.0",
+    "prefetchInterface": false,
+    "publicPath": "auto"
+  },
+  "shared": [
+    {
+      "id": "common:react",
+      "name": "react",
+      "version": "19.0.0",
+      "singleton": true,
+      "requiredVersion": "^19.0.0",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": []
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      }
+    }
+  ],
+  "remotes": [],
+  "exposes": [
+    {
+      "id": "common:utils",
+      "name": "utils",
+      "assets": {
+        "js": {
+          "sync": [
+            "static/js/async/__federation_expose_utils.b8925dce.js"
+          ],
+          "async": []
+        },
+        "css": {
+          "sync": [],
+          "async": []
+        }
+      },
+      "path": "./utils"
+    },
+    {
+      "id": "common:components",
+      "name": "components",
+      "assets": {
+        "js": {
+          "sync": [
+            "static/js/async/__federation_expose_components.7d6afd7d.js"
+          ],
+          "async": []
+        },
+        "css": {
+          "sync": [
+            "static/css/async/__federation_expose_components.262b40ae.css"
+          ],
+          "async": []
+        }
+      },
+      "path": "./components"
+    },
+    {
+      "id": "common:hooks",
+      "name": "hooks",
+      "assets": {
+        "js": {
+          "sync": [
+            "static/js/async/__federation_expose_hooks.edd63331.js"
+          ],
+          "async": []
+        },
+        "css": {
+          "sync": [],
+          "async": []
+        }
+      },
+      "path": "./hooks"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "common",
+  "name": "common",
+  "metaData": {
+    "name": "common",
+    "type": "app",
+    "buildInfo": {
+      "buildVersion": "1.0.0",
+      "buildName": "common"
+    },
+    "remoteEntry": {
+      "name": "static/js/common.14358300.js",
+      "path": "",
+      "type": "global"
+    },
+    "types": {
+      "path": "",
+      "name": "",
+      "zip": "@mf-types.zip",
+      "api": "@mf-types.d.ts"
+    },
+    "globalName": "common",
+    "pluginVersion": "0.22.0",
+    "prefetchInterface": false,
+    "publicPath": "auto"
+  },
+  "shared": [
+    {
+      "singleton": true,
+      "requiredVersion": "^19.0.0",
+      "shareScope": "default",
+      "import": false,
+      "name": "react",
+      "version": "19.0.0",
+      "eager": false,
+      "id": "common:react",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": []
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "usedIn": [
+        "./hooks",
+        "./components"
+      ]
+    }
+  ],
+  "remotes": [],
+  "exposes": [
+    {
+      "path": "./utils",
+      "id": "common:utils",
+      "name": "utils",
+      "requires": [],
+      "file": "src/utils/index.ts",
+      "assets": {
+        "js": {
+          "sync": [
+            "static/js/async/__federation_expose_utils.b8925dce.js"
+          ],
+          "async": []
+        },
+        "css": {
+          "sync": [],
+          "async": []
+        }
+      }
+    },
+    {
+      "path": "./components",
+      "id": "common:components",
+      "name": "components",
+      "requires": [
+        "react"
+      ],
+      "file": "src/components/index.ts",
+      "assets": {
+        "js": {
+          "sync": [
+            "static/js/async/__federation_expose_components.7d6afd7d.js"
+          ],
+          "async": []
+        },
+        "css": {
+          "sync": [
+            "static/css/async/__federation_expose_components.262b40ae.css"
+          ],
+          "async": []
+        }
+      }
+    },
+    {
+      "path": "./hooks",
+      "id": "common:hooks",
+      "name": "hooks",
+      "requires": [
+        "react"
+      ],
+      "file": "src/hooks/index.ts",
+      "assets": {
+        "js": {
+          "sync": [
+            "static/js/async/__federation_expose_hooks.edd63331.js"
+          ],
+          "async": []
+        },
+        "css": {
+          "sync": [],
+          "async": []
+        }
+      }
+    }
+  ]
+}

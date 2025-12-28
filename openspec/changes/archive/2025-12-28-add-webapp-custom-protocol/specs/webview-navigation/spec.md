@@ -55,7 +55,7 @@ UrlInput 页面 SHALL 支持 `webapp://` 协议的 URL 格式验证。
 
 ## MODIFIED Requirements
 
-### Requirement: URL 验证
+### Requirement: URL 输入页面
 UrlInput 页面 SHALL 提供用户界面用于输入要加载的网页 URL,或从本地文件系统选择 HTML 文件,并支持 `webapp://` 自定义协议。
 
 #### Scenario: URL 格式支持
@@ -72,7 +72,7 @@ UrlInput 页面 SHALL 提供用户界面用于输入要加载的网页 URL,或�
 - **AND** 错误信息包含所有支持的协议示例
 - **AND** 阻止提交跳转
 
-### Requirement: WebView 加载
+### Requirement: WebView 展示页面
 WebView 展示页面 SHALL 使用 Electron 的 `<webview>` 标签加载用户指定的网页,支持多种协议包括自定义 `webapp://` 协议。
 
 #### Scenario: 加载 webapp 协议页面

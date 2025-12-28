@@ -129,6 +129,7 @@ function WebViewDisplay() {
           <webview
             ref={webviewRef}
             src={url}
+            partition="persist:webview"
             className={`${styles.webview} ${isLoading ? styles.webviewHidden : ''}`}
           ></webview>
         )}

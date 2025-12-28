@@ -1,12 +1,26 @@
-import { app, BrowserWindow, ipcMain, dialog } from 'electron'
+import { app, BrowserWindow, ipcMain, dialog, protocol } from 'electron'
 import { fileURLToPath } from 'url'
 import { join } from 'path'
 import { existsSync } from 'fs'
 import { extname } from 'path'
+import { registerWebappProtocol } from './protocols'
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
 let mainWindow: BrowserWindow | null = null
+
+// 在 app ready 之前注册自定义协议
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: 'webapp',
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      stream: true
+    }
+  }
+])
 
 function createWindow(): BrowserWindow {
   mainWindow = new BrowserWindow({
@@ -39,6 +53,9 @@ function createWindow(): BrowserWindow {
 
 app.whenReady().then(() => {
   createWindow()
+
+  // 初始化 webapp 协议处理器
+  registerWebappProtocol()
 
   // 注册文件选择 IPC 处理器
   ipcMain.handle('dialog:openFile', async () => {

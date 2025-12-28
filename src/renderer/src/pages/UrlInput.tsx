@@ -1,22 +1,12 @@
 import { useState, FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import styles from './UrlInput.module.scss'
+import { isValidUrl } from '../utils/url-validator'
 
 function UrlInput() {
   const [url, setUrl] = useState('')
   const [error, setError] = useState('')
   const navigate = useNavigate()
-
-  // 验证 URL 格式
-  const isValidUrl = (string: string): boolean => {
-    try {
-      const urlObj = new URL(string)
-      // 支持 http, https, file 协议
-      return ['http:', 'https:', 'file:'].includes(urlObj.protocol)
-    } catch {
-      return false
-    }
-  }
 
   // 处理文件选择
   const handleFileSelect = async () => {
@@ -61,7 +51,7 @@ function UrlInput() {
     }
 
     if (!isValidUrl(url)) {
-      setError('请输入有效的 URL(例如: https://example.com 或 file:///path/to/file.html)')
+      setError('请输入有效的 URL (例如: https://example.com, webapp://app2/index.html, file:///path/to/file.html)')
       return
     }
 
@@ -83,7 +73,7 @@ function UrlInput() {
               type="text"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://example.com 或 file://..."
+              placeholder="https://example.com, webapp://app2/index.html, 或 file://..."
               className={styles.input}
               autoComplete="off"
             />

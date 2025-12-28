@@ -1,0 +1,107 @@
+{
+  "id": "app",
+  "name": "app",
+  "metaData": {
+    "name": "app",
+    "type": "app",
+    "buildInfo": {
+      "buildVersion": "1.0.0",
+      "buildName": "app"
+    },
+    "remoteEntry": {
+      "name": "",
+      "path": "",
+      "type": "global"
+    },
+    "types": {
+      "path": "",
+      "name": "",
+      "zip": "",
+      "api": ""
+    },
+    "globalName": "app",
+    "pluginVersion": "0.22.0",
+    "prefetchInterface": false,
+    "publicPath": "auto"
+  },
+  "shared": [
+    {
+      "singleton": true,
+      "requiredVersion": "^19.0.0",
+      "shareScope": "default",
+      "name": "react-dom",
+      "version": "19.2.3",
+      "eager": false,
+      "id": "app:react-dom",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/117.71a6ca54.js",
+            "static/js/async/498.10ab3f1c.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "usedIn": []
+    },
+    {
+      "singleton": true,
+      "requiredVersion": "^19.0.0",
+      "shareScope": "default",
+      "name": "react",
+      "version": "19.2.3",
+      "eager": false,
+      "id": "app:react",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/986.bb2e5f08.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "usedIn": []
+    }
+  ],
+  "remotes": [
+    {
+      "alias": "common",
+      "consumingFederationContainerName": "app",
+      "federationContainerName": "common",
+      "moduleName": "components",
+      "usedIn": [
+        "src/bootstrap.tsx + 2 modules"
+      ],
+      "entry": "webapp://common/mf-manifest.json"
+    },
+    {
+      "alias": "common",
+      "consumingFederationContainerName": "app",
+      "federationContainerName": "common",
+      "moduleName": "utils",
+      "usedIn": [
+        "src/bootstrap.tsx + 2 modules"
+      ],
+      "entry": "webapp://common/mf-manifest.json"
+    },
+    {
+      "alias": "common",
+      "consumingFederationContainerName": "app",
+      "federationContainerName": "common",
+      "moduleName": "hooks",
+      "usedIn": [
+        "src/bootstrap.tsx + 2 modules"
+      ],
+      "entry": "webapp://common/mf-manifest.json"
+    }
+  ],
+  "exposes": []
+}

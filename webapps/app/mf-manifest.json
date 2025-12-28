@@ -1,0 +1,89 @@
+{
+  "id": "app",
+  "name": "app",
+  "metaData": {
+    "name": "app",
+    "type": "app",
+    "buildInfo": {
+      "buildVersion": "1.0.0",
+      "buildName": "app"
+    },
+    "remoteEntry": {
+      "name": "",
+      "path": "",
+      "type": "global"
+    },
+    "types": {
+      "path": "",
+      "name": "",
+      "zip": "",
+      "api": ""
+    },
+    "globalName": "app",
+    "pluginVersion": "0.22.0",
+    "prefetchInterface": false,
+    "publicPath": "auto"
+  },
+  "shared": [
+    {
+      "id": "app:react-dom",
+      "name": "react-dom",
+      "version": "19.2.3",
+      "singleton": true,
+      "requiredVersion": "^19.0.0",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/117.71a6ca54.js",
+            "static/js/async/498.10ab3f1c.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      }
+    },
+    {
+      "id": "app:react",
+      "name": "react",
+      "version": "19.2.3",
+      "singleton": true,
+      "requiredVersion": "^19.0.0",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/986.bb2e5f08.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "federationContainerName": "common",
+      "moduleName": "components",
+      "alias": "common",
+      "entry": "webapp://common/mf-manifest.json"
+    },
+    {
+      "federationContainerName": "common",
+      "moduleName": "utils",
+      "alias": "common",
+      "entry": "webapp://common/mf-manifest.json"
+    },
+    {
+      "federationContainerName": "common",
+      "moduleName": "hooks",
+      "alias": "common",
+      "entry": "webapp://common/mf-manifest.json"
+    }
+  ],
+  "exposes": []
+}
